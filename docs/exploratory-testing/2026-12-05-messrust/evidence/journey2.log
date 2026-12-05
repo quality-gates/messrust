@@ -1,0 +1,247 @@
+$ messrust src text policy/team.xml
+/et/rerun/j2/src/lib.rs:3   ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable           Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortVariable           Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  UnusedLocalVariable     Avoid unused local variables such as 'w'.
+/et/rerun/j2/src/lib.rs:51  ShortVariable           Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  UnusedLocalVariable     Avoid unused local variables such as 'z'.
+/et/rerun/j2/src/lib.rs:55  ShortVariable           Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  UnusedLocalVariable     Avoid unused local variables such as 'y'.
+/et/rerun/j2/src/lib.rs:58  ShortVariable           Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  UnusedLocalVariable     Avoid unused local variables such as 'k'.
+/et/rerun/j2/src/lib.rs:62  ShortVariable           Avoid variables with short names like j. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  UnusedLocalVariable     Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/team.xml --strict
+/et/rerun/j2/src/lib.rs:3   ExcessiveParameterList      The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+/et/rerun/j2/src/lib.rs:3   ShortVariable               Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable               Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable               Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable               Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable               Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:8   ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:11  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:14  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable               Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:29  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:31  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:34  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortVariable               Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  UnusedLocalVariable         Avoid unused local variables such as 'w'.
+/et/rerun/j2/src/lib.rs:51  ShortVariable               Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  UnusedLocalVariable         Avoid unused local variables such as 'z'.
+/et/rerun/j2/src/lib.rs:55  ShortVariable               Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  UnusedLocalVariable         Avoid unused local variables such as 'y'.
+/et/rerun/j2/src/lib.rs:58  ShortVariable               Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  UnusedLocalVariable         Avoid unused local variables such as 'k'.
+/et/rerun/j2/src/lib.rs:62  ShortVariable               Avoid variables with short names like j. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  UnusedLocalVariable         Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/team.xml --ignore-tests
+/et/rerun/j2/src/lib.rs:3   ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable           Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  ShortVariable           Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  UnusedLocalVariable     Avoid unused local variables such as 'z'.
+/et/rerun/j2/src/lib.rs:55  ShortVariable           Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  UnusedLocalVariable     Avoid unused local variables such as 'y'.
+/et/rerun/j2/src/lib.rs:58  ShortVariable           Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  UnusedLocalVariable     Avoid unused local variables such as 'k'.
+/et/rerun/j2/src/lib.rs:62  ShortVariable           Avoid variables with short names like j. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  UnusedLocalVariable     Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/team.xml --maximumpriority 2
+/et/rerun/j2/src/lib.rs:3   ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable           Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable           Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortVariable           Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  ShortVariable           Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  ShortVariable           Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  ShortVariable           Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  ShortVariable           Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/team.xml --minimumpriority 1
+/et/rerun/j2/src/lib.rs:46  UnusedLocalVariable  Avoid unused local variables such as 'w'.
+/et/rerun/j2/src/lib.rs:51  UnusedLocalVariable  Avoid unused local variables such as 'z'.
+/et/rerun/j2/src/lib.rs:55  UnusedLocalVariable  Avoid unused local variables such as 'y'.
+/et/rerun/j2/src/lib.rs:58  UnusedLocalVariable  Avoid unused local variables such as 'k'.
+/et/rerun/j2/src/lib.rs:62  UnusedLocalVariable  Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/props.xml --only ShortVariable
+--- stderr
+error: rule 'ShortVariable' is not present in the loaded rulesets
+[exit=1]
+$ messrust src text policy/props.xml
+[exit=0]
+$ messrust src text policy/typo.xml --only ShortVariable
+--- stderr
+error: rule 'ShortVariable' is not present in the loaded rulesets
+[exit=1]
+$ messrust src text policy/typo.xml
+[exit=0]
+$ messrust src text policy/val.xml --only ShortVariable
+--- stderr
+error: rule 'ShortVariable' is not present in the loaded rulesets
+[exit=1]
+$ messrust src text policy/val.xml
+/et/rerun/j2/src/lib.rs:3  ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 3.
+[exit=2]
+$ messrust src text policy/excl.xml --only ShortVariable
+--- stderr
+error: rule 'ShortVariable' is not present in the loaded rulesets
+[exit=1]
+$ messrust src text policy/excl.xml
+/et/rerun/j2/src/lib.rs:8   ShortMethodName      Avoid using short method names like ::s1(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:11  ShortMethodName      Avoid using short method names like ::s2(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:14  ShortMethodName      Avoid using short method names like ::s3(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortMethodName      Avoid using short method names like ::s4(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortMethodName      Avoid using short method names like ::s5(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortMethodName      Avoid using short method names like ::s6(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortMethodName      Avoid using short method names like ::s7(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortMethodName      Avoid using short method names like ::s8(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:29  ShortMethodName      Avoid using short method names like ::s9(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortMethodName      Avoid using short method names like ::t(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortMethodName      Avoid using short method names like ::t2(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:46  UnusedLocalVariable  Avoid unused local variables such as 'w'.
+/et/rerun/j2/src/lib.rs:51  ShortMethodName      Avoid using short method names like ::t3(). The configured minimum method name length is 3.
+/et/rerun/j2/src/lib.rs:51  UnusedLocalVariable  Avoid unused local variables such as 'z'.
+/et/rerun/j2/src/lib.rs:55  UnusedLocalVariable  Avoid unused local variables such as 'y'.
+/et/rerun/j2/src/lib.rs:58  UnusedLocalVariable  Avoid unused local variables such as 'k'.
+/et/rerun/j2/src/lib.rs:62  UnusedLocalVariable  Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/partial.xml --only ShortVariable
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/partial.xml
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/prio.xml --only ShortVariable
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/prio.xml
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/partial.xml -v
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/j2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+--- stderr
+warning: Cannot resolve rule ref: naming/NoSuchRule
+[exit=2]
+$ messrust ../src/lib.rs text team.xml --only ExcessiveParameterList
+/et/rerun/j2/src/lib.rs:3  ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+[exit=2]

@@ -1,0 +1,323 @@
+$ messrust src text rust
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/j1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/j1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust src json rust
+{
+    "version": "0.1.17",
+    "package": "messrust",
+    "timestamp": "2026-12-05T01:17:12Z",
+    "files": [
+        {
+            "file": "/et/j1/src/lib.rs",
+            "violations": [
+                {
+                    "beginLine": 2,
+                    "endLine": 2,
+                    "package": "",
+                    "function": "",
+                    "class": "",
+                    "method": "",
+                    "description": "Avoid unused local variables such as 'unused'.",
+                    "rule": "UnusedLocalVariable",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "",
+                    "priority": 3,
+                    "suppressed": false
+                },
+                {
+                    "beginLine": 5,
+                    "endLine": 5,
+                    "package": "",
+                    "function": "",
+                    "class": "",
+                    "method": "",
+                    "description": "The function run() calls the typical debug function println() which is mostly only used during development.",
+                    "rule": "DevelopmentCodeFragment",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "",
+                    "priority": 2,
+                    "suppressed": false
+                }
+            ]
+        }
+    ],
+    "errors": [
+        {
+            "fileName": "/et/j1/src/binary.rs",
+            "message": "stream did not contain valid UTF-8"
+        },
+        {
+            "fileName": "/et/j1/src/broken.rs",
+            "message": "cannot parse string into token stream"
+        }
+    ]
+}
+[exit=1]
+$ messrust src xml rust
+<?xml version="1.0" encoding="UTF-8" ?>
+<pmd version="0.1.17" tool="messrust" timestamp="2026-12-05T01:17:12Z">
+  <file name="/et/j1/src/lib.rs">
+    <violation beginline="2" endline="2" rule="UnusedLocalVariable" ruleset="Unused Code Rules" priority="3" suppressed="false">
+      Avoid unused local variables such as &#039;unused&#039;.
+    </violation>
+    <violation beginline="5" endline="5" rule="DevelopmentCodeFragment" ruleset="Design Rules" priority="2" suppressed="false">
+      The function run() calls the typical debug function println() which is mostly only used during development.
+    </violation>
+  </file>
+  <error filename="/et/j1/src/binary.rs" msg="stream did not contain valid UTF-8" />
+  <error filename="/et/j1/src/broken.rs" msg="cannot parse string into token stream" />
+</pmd>
+[exit=1]
+$ messrust src github rust
+::warning file=/et/j1/src/lib.rs,line=2,col=1::Avoid unused local variables such as 'unused'. (UnusedLocalVariable)
+::warning file=/et/j1/src/lib.rs,line=5,col=1::The function run() calls the typical debug function println() which is mostly only used during development. (DevelopmentCodeFragment)
+::error file=/et/j1/src/binary.rs::stream did not contain valid UTF-8
+::error file=/et/j1/src/broken.rs::cannot parse string into token stream
+[exit=1]
+$ messrust src gitlab rust
+[
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'unused'.",
+        "fingerprint": "2f65742f6a312f7372632f6c69622e72733a323a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/j1/src/lib.rs",
+            "lines": {
+                "begin": 2
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "DevelopmentCodeFragment",
+        "description": "The function run() calls the typical debug function println() which is mostly only used during development.",
+        "fingerprint": "2f65742f6a312f7372632f6c69622e72733a353a446576656c6f706d656e74436f6465467261676d656e74",
+        "severity": "critical",
+        "suppressed": false,
+        "location": {
+            "path": "/et/j1/src/lib.rs",
+            "lines": {
+                "begin": 5
+            }
+        }
+    }
+]
+--- stderr
+error: /et/j1/src/binary.rs: stream did not contain valid UTF-8
+error: /et/j1/src/broken.rs: cannot parse string into token stream
+[exit=1]
+$ messrust src sarif rust
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/et/j1/src/lib.rs"
+                },
+                "region": {
+                  "endLine": 2,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Avoid unused local variables such as 'unused'."
+          },
+          "properties": {
+            "priority": 3,
+            "suppressed": false
+          },
+          "ruleId": "UnusedLocalVariable"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/et/j1/src/lib.rs"
+                },
+                "region": {
+                  "endLine": 5,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function run() calls the typical debug function println() which is mostly only used during development."
+          },
+          "properties": {
+            "priority": 2,
+            "suppressed": false
+          },
+          "ruleId": "DevelopmentCodeFragment"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "messrust",
+          "rules": [
+            {
+              "id": "UnusedLocalVariable",
+              "name": "UnusedLocalVariable",
+              "shortDescription": {
+                "text": "UnusedLocalVariable"
+              }
+            },
+            {
+              "id": "DevelopmentCodeFragment",
+              "name": "DevelopmentCodeFragment",
+              "shortDescription": {
+                "text": "DevelopmentCodeFragment"
+              }
+            }
+          ],
+          "version": "0.1.17"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
+--- stderr
+error: /et/j1/src/binary.rs: stream did not contain valid UTF-8
+error: /et/j1/src/broken.rs: cannot parse string into token stream
+[exit=1]
+$ messrust src checkstyle rust
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="0.1.17">
+  <file name="/et/j1/src/lib.rs">
+    <error line="2" column="1" severity="warning" message="Avoid unused local variables such as &#039;unused&#039;." source="Unused Code Rules/UnusedLocalVariable"/>
+    <error line="5" column="1" severity="error" message="The function run() calls the typical debug function println() which is mostly only used during development." source="Design Rules/DevelopmentCodeFragment"/>
+  </file>
+</checkstyle>
+--- stderr
+error: /et/j1/src/binary.rs: stream did not contain valid UTF-8
+error: /et/j1/src/broken.rs: cannot parse string into token stream
+[exit=1]
+$ messrust src html rust
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>messrust report</title></head><body>
+<h1>messrust report</h1>
+<h2>/et/j1/src/lib.rs</h2>
+<table border="1" cellspacing="0" cellpadding="3">
+<tr><th>Line</th><th>Rule</th><th>Suppressed</th><th>Description</th></tr>
+<tr><td>2</td><td>UnusedLocalVariable</td><td>false</td><td>Avoid unused local variables such as &#039;unused&#039;.</td></tr>
+<tr><td>5</td><td>DevelopmentCodeFragment</td><td>false</td><td>The function run() calls the typical debug function println() which is mostly only used during development.</td></tr>
+</table>
+</body></html>
+--- stderr
+error: /et/j1/src/binary.rs: stream did not contain valid UTF-8
+error: /et/j1/src/broken.rs: cannot parse string into token stream
+[exit=1]
+$ messrust src text rust --ignore-errors-on-exit
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/j1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/j1/src/broken.rs	-	cannot parse string into token stream
+[exit=2]
+$ messrust src text rust --ignore-errors-on-exit --ignore-violations-on-exit
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/j1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/j1/src/broken.rs	-	cannot parse string into token stream
+[exit=0]
+$ messrust src json rust --reportfile /tmp/r.json
+[exit=1]
+report:
+valid json
+$ messrust src json rust --reportfile /nonexist/dir/r.json
+--- stderr
+error: /nonexist/dir/r.json: No such file or directory (os error 2)
+[exit=1]
+$ messrust src/lib.rs json rust --reportfile reports/new/r.json
+--- stderr
+error: reports/new/r.json: No such file or directory (os error 2)
+[exit=1]
+ls: cannot access 'reports/new': No such file or directory
+$ messrust src,src/lib.rs text rust
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/j1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/j1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust src/lib.rs text rust extra
+--- stderr
+error: unexpected argument: extra
+[exit=1]
+$ messrust src/lib.rs text rust --minimumpriority abc
+--- stderr
+error: --minimumpriority requires an integer
+[exit=1]
+$ messrust src/lib.rs text rust --minimumpriority
+--- stderr
+error: missing value for --minimumpriority
+[exit=1]
+$ messrust src/lib.rs text rust --reportfile
+--- stderr
+error: missing value for --reportfile
+[exit=1]
+$ messrust src/lib.rs text rust --reportfile --strict
+[exit=2]
+$ messrust src/lib.rs text rust --only Nope
+--- stderr
+error: rule 'Nope' is not present in the loaded rulesets
+[exit=1]
+$ messrust src/lib.rs text rust --disable Nope
+--- stderr
+error: rule 'Nope' is not present in the loaded rulesets
+[exit=1]
+$ messrust src/lib.rs text rust --exclude 
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+[exit=2]
+$ messrust src/lib.rs text rust --suffixes 
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+[exit=2]
+$ messrust src text rust --suffixes rs
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/j1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/j1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust nope.rs text rust
+--- stderr
+error: nope.rs: No such file or directory (os error 2)
+[exit=1]
+$ messrust src/lib.rs, text rust
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+[exit=2]
+$ messrust src/lib.rs text rust,
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+[exit=2]
+$ messrust src/lib.rs TEXT rust
+--- stderr
+error: unknown report format TEXT. Available: text, xml, json, html, ansi, github, gitlab, checkstyle, sarif
+[exit=1]
+$ messrust . text rust --ignore-tests
+/et/j1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/j1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/j1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/j1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust tests/it.rs text rust --ignore-tests
+/et/j1/tests/it.rs:1  ShortMethodName      Avoid using short method names like ::t(). The configured minimum method name length is 3.
+/et/j1/tests/it.rs:1  UnusedLocalVariable  Avoid unused local variables such as 'in_test'.
+[exit=2]

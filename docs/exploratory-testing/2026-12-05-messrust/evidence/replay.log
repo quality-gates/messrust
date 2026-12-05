@@ -1,0 +1,782 @@
+=== Journey 1: CI gate and report formats
+$ messrust src text rust
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:1  ShortMethodName          Avoid using short method names like ::q(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'spare'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2        UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5        DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust src json rust
+{
+    "version": "0.1.17",
+    "package": "messrust",
+    "timestamp": "2026-12-05T01:22:28Z",
+    "files": [
+        {
+            "file": "/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>\"d.rs",
+            "violations": [
+                {
+                    "beginLine": 1,
+                    "endLine": 3,
+                    "package": "",
+                    "function": "q",
+                    "class": "",
+                    "method": "",
+                    "description": "Avoid using short method names like ::q(). The configured minimum method name length is 3.",
+                    "rule": "ShortMethodName",
+                    "ruleSet": "Naming Rules",
+                    "externalInfoUrl": "",
+                    "priority": 3,
+                    "suppressed": false
+                },
+                {
+                    "beginLine": 2,
+                    "endLine": 2,
+                    "package": "",
+                    "function": "",
+                    "class": "",
+                    "method": "",
+                    "description": "Avoid unused local variables such as 'spare'.",
+                    "rule": "UnusedLocalVariable",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "",
+                    "priority": 3,
+                    "suppressed": false
+                }
+            ]
+        },
+        {
+            "file": "/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs",
+            "violations": [
+                {
+                    "beginLine": 2,
+                    "endLine": 2,
+                    "package": "",
+                    "function": "",
+                    "class": "",
+                    "method": "",
+                    "description": "Avoid unused local variables such as 'unused'.",
+                    "rule": "UnusedLocalVariable",
+                    "ruleSet": "Unused Code Rules",
+                    "externalInfoUrl": "",
+                    "priority": 3,
+                    "suppressed": false
+                },
+                {
+                    "beginLine": 5,
+                    "endLine": 5,
+                    "package": "",
+                    "function": "",
+                    "class": "",
+                    "method": "",
+                    "description": "The function run() calls the typical debug function println() which is mostly only used during development.",
+                    "rule": "DevelopmentCodeFragment",
+                    "ruleSet": "Design Rules",
+                    "externalInfoUrl": "",
+                    "priority": 2,
+                    "suppressed": false
+                }
+            ]
+        }
+    ],
+    "errors": [
+        {
+            "fileName": "/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs",
+            "message": "stream did not contain valid UTF-8"
+        },
+        {
+            "fileName": "/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs",
+            "message": "cannot parse string into token stream"
+        }
+    ]
+}
+[exit=1]
+$ messrust src xml rust
+<?xml version="1.0" encoding="UTF-8" ?>
+<pmd version="0.1.17" tool="messrust" timestamp="2026-12-05T01:22:28Z">
+  <file name="/et/rerun/tmp/replay.oOYQW2/journey1/src/a&amp;b &lt;c&gt;&quot;d.rs">
+    <violation beginline="1" endline="3" rule="ShortMethodName" ruleset="Naming Rules" function="q" priority="3" suppressed="false">
+      Avoid using short method names like ::q(). The configured minimum method name length is 3.
+    </violation>
+    <violation beginline="2" endline="2" rule="UnusedLocalVariable" ruleset="Unused Code Rules" priority="3" suppressed="false">
+      Avoid unused local variables such as &#039;spare&#039;.
+    </violation>
+  </file>
+  <file name="/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs">
+    <violation beginline="2" endline="2" rule="UnusedLocalVariable" ruleset="Unused Code Rules" priority="3" suppressed="false">
+      Avoid unused local variables such as &#039;unused&#039;.
+    </violation>
+    <violation beginline="5" endline="5" rule="DevelopmentCodeFragment" ruleset="Design Rules" priority="2" suppressed="false">
+      The function run() calls the typical debug function println() which is mostly only used during development.
+    </violation>
+  </file>
+  <error filename="/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs" msg="stream did not contain valid UTF-8" />
+  <error filename="/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs" msg="cannot parse string into token stream" />
+</pmd>
+[exit=1]
+$ messrust src ansi rust
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:1  [33mShortMethodName[0m          [31mAvoid using short method names like ::q(). The configured minimum method name length is 3.[0m
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:2  [33mUnusedLocalVariable[0m      [31mAvoid unused local variables such as 'spare'.[0m
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2        [33mUnusedLocalVariable[0m      [31mAvoid unused local variables such as 'unused'.[0m
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5        [33mDevelopmentCodeFragment[0m  [31mThe function run() calls the typical debug function println() which is mostly only used during development.[0m
+/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust src github rust
+::warning file=/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs,line=1,col=1::Avoid using short method names like ::q(). The configured minimum method name length is 3. (ShortMethodName)
+::warning file=/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs,line=2,col=1::Avoid unused local variables such as 'spare'. (UnusedLocalVariable)
+::warning file=/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs,line=2,col=1::Avoid unused local variables such as 'unused'. (UnusedLocalVariable)
+::warning file=/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs,line=5,col=1::The function run() calls the typical debug function println() which is mostly only used during development. (DevelopmentCodeFragment)
+::error file=/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs::stream did not contain valid UTF-8
+::error file=/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs::cannot parse string into token stream
+[exit=1]
+$ messrust src gitlab rust
+[
+    {
+        "type": "issue",
+        "check_name": "ShortMethodName",
+        "description": "Avoid using short method names like ::q(). The configured minimum method name length is 3.",
+        "fingerprint": "2f65742f726572756e2f746d702f7265706c61792e6f4f595157322f6a6f75726e6579312f7372632f612662203c633e22642e72733a313a53686f72744d6574686f644e616d65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>\"d.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'spare'.",
+        "fingerprint": "2f65742f726572756e2f746d702f7265706c61792e6f4f595157322f6a6f75726e6579312f7372632f612662203c633e22642e72733a323a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>\"d.rs",
+            "lines": {
+                "begin": 2
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'unused'.",
+        "fingerprint": "2f65742f726572756e2f746d702f7265706c61792e6f4f595157322f6a6f75726e6579312f7372632f6c69622e72733a323a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs",
+            "lines": {
+                "begin": 2
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "DevelopmentCodeFragment",
+        "description": "The function run() calls the typical debug function println() which is mostly only used during development.",
+        "fingerprint": "2f65742f726572756e2f746d702f7265706c61792e6f4f595157322f6a6f75726e6579312f7372632f6c69622e72733a353a446576656c6f706d656e74436f6465467261676d656e74",
+        "severity": "critical",
+        "suppressed": false,
+        "location": {
+            "path": "/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs",
+            "lines": {
+                "begin": 5
+            }
+        }
+    }
+]
+error: /et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs: stream did not contain valid UTF-8
+error: /et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs: cannot parse string into token stream
+[exit=1]
+$ messrust src sarif rust
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>\"d.rs"
+                },
+                "region": {
+                  "endLine": 3,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Avoid using short method names like ::q(). The configured minimum method name length is 3."
+          },
+          "properties": {
+            "priority": 3,
+            "suppressed": false
+          },
+          "ruleId": "ShortMethodName"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>\"d.rs"
+                },
+                "region": {
+                  "endLine": 2,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Avoid unused local variables such as 'spare'."
+          },
+          "properties": {
+            "priority": 3,
+            "suppressed": false
+          },
+          "ruleId": "UnusedLocalVariable"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs"
+                },
+                "region": {
+                  "endLine": 2,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Avoid unused local variables such as 'unused'."
+          },
+          "properties": {
+            "priority": 3,
+            "suppressed": false
+          },
+          "ruleId": "UnusedLocalVariable"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs"
+                },
+                "region": {
+                  "endLine": 5,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function run() calls the typical debug function println() which is mostly only used during development."
+          },
+          "properties": {
+            "priority": 2,
+            "suppressed": false
+          },
+          "ruleId": "DevelopmentCodeFragment"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "messrust",
+          "rules": [
+            {
+              "id": "ShortMethodName",
+              "name": "ShortMethodName",
+              "shortDescription": {
+                "text": "ShortMethodName"
+              }
+            },
+            {
+              "id": "UnusedLocalVariable",
+              "name": "UnusedLocalVariable",
+              "shortDescription": {
+                "text": "UnusedLocalVariable"
+              }
+            },
+            {
+              "id": "DevelopmentCodeFragment",
+              "name": "DevelopmentCodeFragment",
+              "shortDescription": {
+                "text": "DevelopmentCodeFragment"
+              }
+            }
+          ],
+          "version": "0.1.17"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
+error: /et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs: stream did not contain valid UTF-8
+error: /et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs: cannot parse string into token stream
+[exit=1]
+$ messrust src checkstyle rust
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="0.1.17">
+  <file name="/et/rerun/tmp/replay.oOYQW2/journey1/src/a&amp;b &lt;c&gt;&quot;d.rs">
+    <error line="1" column="1" severity="warning" message="Avoid using short method names like ::q(). The configured minimum method name length is 3." source="Naming Rules/ShortMethodName"/>
+    <error line="2" column="1" severity="warning" message="Avoid unused local variables such as &#039;spare&#039;." source="Unused Code Rules/UnusedLocalVariable"/>
+  </file>
+  <file name="/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs">
+    <error line="2" column="1" severity="warning" message="Avoid unused local variables such as &#039;unused&#039;." source="Unused Code Rules/UnusedLocalVariable"/>
+    <error line="5" column="1" severity="error" message="The function run() calls the typical debug function println() which is mostly only used during development." source="Design Rules/DevelopmentCodeFragment"/>
+  </file>
+</checkstyle>
+error: /et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs: stream did not contain valid UTF-8
+error: /et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs: cannot parse string into token stream
+[exit=1]
+$ messrust src html rust
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>messrust report</title></head><body>
+<h1>messrust report</h1>
+<h2>/et/rerun/tmp/replay.oOYQW2/journey1/src/a&amp;b &lt;c&gt;&quot;d.rs</h2>
+<table border="1" cellspacing="0" cellpadding="3">
+<tr><th>Line</th><th>Rule</th><th>Suppressed</th><th>Description</th></tr>
+<tr><td>1</td><td>ShortMethodName</td><td>false</td><td>Avoid using short method names like ::q(). The configured minimum method name length is 3.</td></tr>
+<tr><td>2</td><td>UnusedLocalVariable</td><td>false</td><td>Avoid unused local variables such as &#039;spare&#039;.</td></tr>
+</table>
+<h2>/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs</h2>
+<table border="1" cellspacing="0" cellpadding="3">
+<tr><th>Line</th><th>Rule</th><th>Suppressed</th><th>Description</th></tr>
+<tr><td>2</td><td>UnusedLocalVariable</td><td>false</td><td>Avoid unused local variables such as &#039;unused&#039;.</td></tr>
+<tr><td>5</td><td>DevelopmentCodeFragment</td><td>false</td><td>The function run() calls the typical debug function println() which is mostly only used during development.</td></tr>
+</table>
+</body></html>
+error: /et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs: stream did not contain valid UTF-8
+error: /et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs: cannot parse string into token stream
+[exit=1]
+$ messrust src text rust --ignore-errors-on-exit
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:1  ShortMethodName          Avoid using short method names like ::q(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'spare'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2        UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5        DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs	-	cannot parse string into token stream
+[exit=2]
+$ messrust src text rust --ignore-errors-on-exit --ignore-violations-on-exit
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:1  ShortMethodName          Avoid using short method names like ::q(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'spare'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2        UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5        DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs	-	cannot parse string into token stream
+[exit=0]
+$ messrust src json rust --reportfile /et/rerun/tmp/replay.oOYQW2/report.json
+[exit=1]
+valid json
+$ messrust src json rust --reportfile /nonexist/dir/r.json
+error: /nonexist/dir/r.json: No such file or directory (os error 2)
+[exit=1]
+$ messrust src/lib.rs json rust --reportfile reports/new/r.json
+error: reports/new/r.json: No such file or directory (os error 2)
+[exit=1]
+$ messrust src,src/lib.rs text rust
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:1  ShortMethodName          Avoid using short method names like ::q(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'spare'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2        UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5        DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust src/lib.rs text rust extra
+error: unexpected argument: extra
+[exit=1]
+$ messrust src/lib.rs text rust --minimumpriority abc
+error: --minimumpriority requires an integer
+[exit=1]
+$ messrust src/lib.rs text rust --minimumpriority
+error: missing value for --minimumpriority
+[exit=1]
+$ messrust src/lib.rs text rust --reportfile
+error: missing value for --reportfile
+[exit=1]
+$ messrust src/lib.rs text rust --reportfile --strict
+[exit=2]
+--strict
+$ messrust src/lib.rs text rust --only Nope
+error: rule 'Nope' is not present in the loaded rulesets
+[exit=1]
+$ messrust src/lib.rs text rust --disable Nope
+error: rule 'Nope' is not present in the loaded rulesets
+[exit=1]
+$ messrust src/lib.rs text rust --exclude 
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+[exit=2]
+$ messrust src/lib.rs text rust --suffixes 
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+[exit=2]
+$ messrust src text rust --suffixes rs
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:1  ShortMethodName          Avoid using short method names like ::q(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'spare'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2        UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5        DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust nope.rs text rust
+error: nope.rs: No such file or directory (os error 2)
+[exit=1]
+$ messrust src/lib.rs, text rust
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+[exit=2]
+$ messrust src/lib.rs text rust,
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5  DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+[exit=2]
+$ messrust src/lib.rs TEXT rust
+error: unknown report format TEXT. Available: text, xml, json, html, ansi, github, gitlab, checkstyle, sarif
+[exit=1]
+$ messrust . text rust --ignore-tests
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:1  ShortMethodName          Avoid using short method names like ::q(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/a&b <c>"d.rs:2  UnusedLocalVariable      Avoid unused local variables such as 'spare'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:2        UnusedLocalVariable      Avoid unused local variables such as 'unused'.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/lib.rs:5        DevelopmentCodeFragment  The function run() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey1/src/binary.rs	-	stream did not contain valid UTF-8
+/et/rerun/tmp/replay.oOYQW2/journey1/src/broken.rs	-	cannot parse string into token stream
+[exit=1]
+$ messrust tests/it.rs text rust --ignore-tests
+/et/rerun/tmp/replay.oOYQW2/journey1/tests/it.rs:1  ShortMethodName      Avoid using short method names like ::t(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey1/tests/it.rs:1  UnusedLocalVariable  Avoid unused local variables such as 'in_test'.
+[exit=2]
+=== Journey 2: team policy, suppressions, test filtering
+$ messrust src text policy/team.xml
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable           Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortVariable           Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  UnusedLocalVariable     Avoid unused local variables such as 'w'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable           Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  UnusedLocalVariable     Avoid unused local variables such as 'z'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable           Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  UnusedLocalVariable     Avoid unused local variables such as 'y'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable           Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  UnusedLocalVariable     Avoid unused local variables such as 'k'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable           Avoid variables with short names like j. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  UnusedLocalVariable     Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/team.xml --strict
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ExcessiveParameterList      The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable               Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable               Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable               Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable               Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable               Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:8   ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:11  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:14  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable               Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:29  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:31  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:34  ShortVariable [suppressed]  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortVariable               Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortVariable               Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  UnusedLocalVariable         Avoid unused local variables such as 'w'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable               Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  UnusedLocalVariable         Avoid unused local variables such as 'z'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable               Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  UnusedLocalVariable         Avoid unused local variables such as 'y'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable               Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  UnusedLocalVariable         Avoid unused local variables such as 'k'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable               Avoid variables with short names like j. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  UnusedLocalVariable         Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/team.xml --ignore-tests
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable           Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable           Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  UnusedLocalVariable     Avoid unused local variables such as 'z'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable           Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  UnusedLocalVariable     Avoid unused local variables such as 'y'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable           Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  UnusedLocalVariable     Avoid unused local variables such as 'k'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable           Avoid variables with short names like j. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  UnusedLocalVariable     Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/team.xml --maximumpriority 2
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable           Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable           Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortVariable           Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortVariable           Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable           Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable           Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable           Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable           Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/team.xml --minimumpriority 1
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  UnusedLocalVariable  Avoid unused local variables such as 'w'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  UnusedLocalVariable  Avoid unused local variables such as 'z'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  UnusedLocalVariable  Avoid unused local variables such as 'y'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  UnusedLocalVariable  Avoid unused local variables such as 'k'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  UnusedLocalVariable  Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/props.xml --only ShortVariable
+error: rule 'ShortVariable' is not present in the loaded rulesets
+[exit=1]
+$ messrust src text policy/props.xml
+[exit=0]
+$ messrust src text policy/typo.xml --only ShortVariable
+error: rule 'ShortVariable' is not present in the loaded rulesets
+[exit=1]
+$ messrust src text policy/typo.xml
+[exit=0]
+$ messrust src text policy/val.xml --only ShortVariable
+error: rule 'ShortVariable' is not present in the loaded rulesets
+[exit=1]
+$ messrust src text policy/val.xml
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3  ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 3.
+[exit=2]
+$ messrust src text policy/excl.xml --only ShortVariable
+error: rule 'ShortVariable' is not present in the loaded rulesets
+[exit=1]
+$ messrust src text policy/excl.xml
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:8   ShortMethodName      Avoid using short method names like ::s1(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:11  ShortMethodName      Avoid using short method names like ::s2(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:14  ShortMethodName      Avoid using short method names like ::s3(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortMethodName      Avoid using short method names like ::s4(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortMethodName      Avoid using short method names like ::s5(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortMethodName      Avoid using short method names like ::s6(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortMethodName      Avoid using short method names like ::s7(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortMethodName      Avoid using short method names like ::s8(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:29  ShortMethodName      Avoid using short method names like ::s9(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortMethodName      Avoid using short method names like ::t(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortMethodName      Avoid using short method names like ::t2(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  UnusedLocalVariable  Avoid unused local variables such as 'w'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortMethodName      Avoid using short method names like ::t3(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  UnusedLocalVariable  Avoid unused local variables such as 'z'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  UnusedLocalVariable  Avoid unused local variables such as 'y'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  UnusedLocalVariable  Avoid unused local variables such as 'k'.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  UnusedLocalVariable  Avoid unused local variables such as 'j'.
+[exit=2]
+$ messrust src text policy/partial.xml --only ShortVariable
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/partial.xml
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/prio.xml --only ShortVariable
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/prio.xml
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust src text policy/partial.xml -v
+warning: Cannot resolve rule ref: naming/NoSuchRule
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like a. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like b. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like c. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like d. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3   ShortVariable  Avoid variables with short names like e. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:16  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:19  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:23  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:25  ShortVariable  Avoid variables with short names like _m. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:26  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:36  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:41  ShortVariable  Avoid variables with short names like q. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:46  ShortVariable  Avoid variables with short names like w. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:51  ShortVariable  Avoid variables with short names like z. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:55  ShortVariable  Avoid variables with short names like y. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:58  ShortVariable  Avoid variables with short names like k. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:62  ShortVariable  Avoid variables with short names like j. Configured minimum length is 3.
+[exit=2]
+$ messrust ../src/lib.rs text team.xml --only ExcessiveParameterList
+/et/rerun/tmp/replay.oOYQW2/journey2/src/lib.rs:3  ExcessiveParameterList  The function five has 5 parameters. Consider reducing the number of parameters to less than 5.
+[exit=2]
+=== Journey 3: rule accuracy
+$ messrust a.rs text rust,opinionated
+/et/rerun/tmp/replay.oOYQW2/journey3/a.rs:3   LackOfCohesionOfMethods  The Cache has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+/et/rerun/tmp/replay.oOYQW2/journey3/a.rs:31  ShortVariable            Avoid variables with short names like x. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey3/a.rs:54  ShortVariable            Avoid variables with short names like id. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey3/a.rs:71  ShortVariable            Avoid variables with short names like v. Configured minimum length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey3/a.rs:72  ElseExpression           The method chain uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.
+[exit=2]
+$ messrust a.rs text rust --strict
+/et/rerun/tmp/replay.oOYQW2/journey3/a.rs:3  LackOfCohesionOfMethods  The Cache has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust b.rs text rust --ignore-tests
+/et/rerun/tmp/replay.oOYQW2/journey3/b.rs:19  DevelopmentCodeFragment  The function only_for_tests() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey3/b.rs:24  DevelopmentCodeFragment  The function a_test() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey3/b.rs:30  UnusedPrivateMethod      Avoid unused private methods such as 'x'.
+/et/rerun/tmp/replay.oOYQW2/journey3/b.rs:34  UnusedPrivateMethod      Avoid unused private methods such as 'y'.
+/et/rerun/tmp/replay.oOYQW2/journey3/b.rs:35  ShortMethodName          Avoid using short method names like Holder::z(). The configured minimum method name length is 3.
+/et/rerun/tmp/replay.oOYQW2/journey3/b.rs:37  DevelopmentCodeFragment  The method Holder::z() calls the typical debug function println() which is mostly only used during development.
+/et/rerun/tmp/replay.oOYQW2/journey3/b.rs:42  UnusedPrivateField       Avoid unused private fields such as 'a_very_unused_field'.
+[exit=2]
+$ messrust c.rs text design
+/et/rerun/tmp/replay.oOYQW2/journey3/c.rs:2   GlobalVariable         Avoid using static mutable state: SLOTS.
+/et/rerun/tmp/replay.oOYQW2/journey3/c.rs:3   GlobalVariable         Avoid using static mutable state: CONF.
+/et/rerun/tmp/replay.oOYQW2/journey3/c.rs:16  EmptyCatchBlock        Avoid using empty catch blocks in quiet.
+/et/rerun/tmp/replay.oOYQW2/journey3/c.rs:21  EmptyCatchBlock        Avoid using empty catch blocks in quiet2.
+/et/rerun/tmp/replay.oOYQW2/journey3/c.rs:23  EmptyCatchBlock        Avoid using empty catch blocks in quiet2.
+/et/rerun/tmp/replay.oOYQW2/journey3/c.rs:27  ExitExpression         The function quit() contains an exit expression.
+/et/rerun/tmp/replay.oOYQW2/journey3/c.rs:32  CountInLoopExpression  Avoid using len in while loops.
+/et/rerun/tmp/replay.oOYQW2/journey3/c.rs:35  CountInLoopExpression  Avoid using capacity in for loops.
+[exit=2]
+=== Bugs #244 and #245
+$ messrust src gitlab rust --reportfile gl.json
+[exit=2]
+findings 2 unique fingerprints 1
+/et/rerun/tmp/replay.oOYQW2/runnerA/src/lib.rs /et/rerun/tmp/replay.oOYQW2/runnerA/src/lib.rs:1:UnusedLocalVariable
+/et/rerun/tmp/replay.oOYQW2/runnerA/src/lib.rs /et/rerun/tmp/replay.oOYQW2/runnerA/src/lib.rs:1:UnusedLocalVariable
+$ messrust src gitlab rust --reportfile gl.json
+[exit=2]
+findings 2 unique fingerprints 1
+/et/rerun/tmp/replay.oOYQW2/runnerB/src/lib.rs /et/rerun/tmp/replay.oOYQW2/runnerB/src/lib.rs:1:UnusedLocalVariable
+/et/rerun/tmp/replay.oOYQW2/runnerB/src/lib.rs /et/rerun/tmp/replay.oOYQW2/runnerB/src/lib.rs:1:UnusedLocalVariable
+=== Bug #246
+$ messrust src sarif rust --ignore-tests --reportfile reports/messrust.sarif
+error: reports/messrust.sarif: No such file or directory (os error 2)
+[exit=1]
+$ messrust src sarif rust --ignore-tests --reportfile reports/messrust.sarif
+[exit=0]
+=== Bugs #247 and #248
+$ messrust cfg.rs text unusedcode --ignore-tests
+/et/rerun/tmp/replay.oOYQW2/bugs/cfg.rs:5   UnusedPrivateMethod  Avoid unused private methods such as 'in_test_impl'.
+/et/rerun/tmp/replay.oOYQW2/bugs/cfg.rs:10  UnusedPrivateMethod  Avoid unused private methods such as 'test_method'.
+[exit=2]
+$ messrust cfg_prod.rs text unusedcode --ignore-tests
+[exit=0]
+$ messrust cfg_field.rs text unusedcode --ignore-tests
+/et/rerun/tmp/replay.oOYQW2/bugs/cfg_field.rs:9   UnusedPrivateMethod    Avoid unused private methods such as 'with_param'.
+/et/rerun/tmp/replay.oOYQW2/bugs/cfg_field.rs:9   UnusedFormalParameter  Avoid unused parameters such as 'ignored_param'.
+/et/rerun/tmp/replay.oOYQW2/bugs/cfg_field.rs:10  UnusedLocalVariable    Avoid unused local variables such as 'ignored_local'.
+[exit=2]
+$ messrust cfg.rs text rust --ignore-tests
+/et/rerun/tmp/replay.oOYQW2/bugs/cfg.rs:5   UnusedPrivateMethod  Avoid unused private methods such as 'in_test_impl'.
+/et/rerun/tmp/replay.oOYQW2/bugs/cfg.rs:10  UnusedPrivateMethod  Avoid unused private methods such as 'test_method'.
+[exit=2]
+$ messrust lcom.rs text design
+/et/rerun/tmp/replay.oOYQW2/bugs/lcom.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_named.rs text design
+/et/rerun/tmp/replay.oOYQW2/bugs/lcom_named.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_match.rs text design
+/et/rerun/tmp/replay.oOYQW2/bugs/lcom_match.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_control.rs text design
+[exit=0]

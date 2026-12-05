@@ -1,0 +1,10 @@
+Source: https://docs.gitlab.com/ci/testing/code_quality/
+Read: 2026-12-05, through a web fetch tool. The quotes are the promise text for bugs #244 and #245.
+
+location.path:
+"The file containing the code quality violation, expressed as a relative path in the repository. Do not prefix with `./`."
+
+fingerprint:
+"A unique fingerprint to identify this specific code quality violation, such as a hash of its contents."
+
+"Multiple code quality findings with identical fingerprints display as a single entry."

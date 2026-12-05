@@ -1,0 +1,3 @@
+<ruleset name="typo">
+  <rule ref="codesize/ExcessiveParameterList"><properties><property name="mininum" value="3"/></properties></rule>
+</ruleset>

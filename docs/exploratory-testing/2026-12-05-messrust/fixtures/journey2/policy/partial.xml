@@ -1,0 +1,4 @@
+<ruleset name="partial">
+  <rule ref="naming/ShortVariable"/>
+  <rule ref="naming/NoSuchRule"/>
+</ruleset>

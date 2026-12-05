@@ -1,0 +1,8 @@
+$ cargo --version; cargo fetch --locked; cargo build --locked --release
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+ Downloading crates ...
+  Downloaded errno v0.3.14
+   Compiling roxmltree v0.20.0
+   Compiling messrust v0.1.17 (/workspace)
+    Finished `release` profile [optimized] target(s) in 50.45s
+messrust 0.1.17

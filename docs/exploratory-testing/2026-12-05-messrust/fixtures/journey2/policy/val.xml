@@ -1,0 +1,3 @@
+<ruleset name="val">
+  <rule ref="codesize/ExcessiveParameterList"><properties><property name="minimum"><value>3</value></property></properties></rule>
+</ruleset>
