@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 use std::io::Write;
+use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 
@@ -550,22 +551,26 @@ struct GitlabLines {
 }
 
 fn write_gitlab(report: &Report, out: &mut dyn Write) -> std::io::Result<()> {
+    let root = repository_root();
     let entries: Vec<GitlabEntry> = report
         .violations
         .iter()
-        .map(|v| GitlabEntry {
-            entry_type: "issue".to_string(),
-            check_name: v.rule_name.clone(),
-            description: v.description.clone(),
-            fingerprint: gitlab_fingerprint(v),
-            severity: gitlab_severity(v.priority).to_string(),
-            suppressed: v.suppressed,
-            location: GitlabLocation {
-                path: v.file.clone(),
-                lines: GitlabLines {
-                    begin: v.begin_line,
+        .map(|v| {
+            let path = repository_path(&v.file, root.as_deref());
+            GitlabEntry {
+                entry_type: "issue".to_string(),
+                check_name: v.rule_name.clone(),
+                description: v.description.clone(),
+                fingerprint: gitlab_fingerprint(path, v),
+                severity: gitlab_severity(v.priority).to_string(),
+                suppressed: v.suppressed,
+                location: GitlabLocation {
+                    path: path.to_string(),
+                    lines: GitlabLines {
+                        begin: v.begin_line,
+                    },
                 },
-            },
+            }
         })
         .collect();
     let body = serde_json::to_string_pretty(&entries).map_err(std::io::Error::other)?;
@@ -582,9 +587,28 @@ fn gitlab_severity(priority: u8) -> &'static str {
     }
 }
 
-fn gitlab_fingerprint(v: &Violation) -> String {
+// GitLab Code Quality reads each path relative to the repository root. The root
+// is the nearest directory that holds `.git`, from the working directory up.
+// Without `.git`, the working directory is the root.
+fn repository_root() -> Option<PathBuf> {
+    // Discovery gives canonical paths. Thus the root must be canonical too.
+    let cwd = std::env::current_dir()
+        .and_then(std::fs::canonicalize)
+        .ok()?;
+    let root = cwd.ancestors().find(|dir| dir.join(".git").exists());
+    Some(root.unwrap_or(&cwd).to_path_buf())
+}
+
+// A file outside the root has no repository path. It keeps its full path.
+fn repository_path<'a>(file: &'a str, root: Option<&Path>) -> &'a str {
+    root.and_then(|root| Path::new(file).strip_prefix(root).ok())
+        .and_then(Path::to_str)
+        .unwrap_or(file)
+}
+
+fn gitlab_fingerprint(path: &str, v: &Violation) -> String {
     // messgo: hex of UTF-8 bytes of "file:line:ruleName"
-    let raw = format!("{}:{}:{}", v.file, v.begin_line, v.rule_name);
+    let raw = format!("{}:{}:{}", path, v.begin_line, v.rule_name);
     raw.as_bytes().iter().map(|b| format!("{b:02x}")).collect()
 }
 

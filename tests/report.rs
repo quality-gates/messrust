@@ -976,6 +976,65 @@ fn gitlab_format_prints_exact_issue_array_with_fingerprint() {
     );
 }
 
+/// Run the binary from `cwd` and return the first GitLab entry.
+fn first_gitlab_entry_from(cwd: &Path, paths: &str) -> serde_json::Value {
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_messrust"))
+        .args([paths, "gitlab", "codesize"])
+        .current_dir(cwd)
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(EXIT_VIOLATION),
+        "stderr={}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let entries: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    entries[0].clone()
+}
+
+#[test]
+fn gitlab_paths_and_fingerprints_are_relative_to_the_working_directory() {
+    let (_td, root) = tmp();
+    let file = write_file(&root, "src/lib.rs", &fn_with_n_params("entry_point", 11));
+    for paths in ["src", "./src/lib.rs", file.to_str().unwrap()] {
+        let entry = first_gitlab_entry_from(&root, paths);
+        assert_eq!(entry["location"]["path"], "src/lib.rs", "paths={paths}");
+        assert_eq!(
+            entry["fingerprint"],
+            gitlab_fingerprint("src/lib.rs", 1, "ExcessiveParameterList"),
+            "paths={paths}"
+        );
+    }
+}
+
+#[test]
+fn gitlab_paths_are_relative_to_the_repository_root_from_a_subdirectory() {
+    let (_td, root) = tmp();
+    fs::create_dir(root.join(".git")).unwrap();
+    write_file(
+        &root,
+        "member/src/lib.rs",
+        &fn_with_n_params("entry_point", 11),
+    );
+    let entry = first_gitlab_entry_from(&root.join("member"), "src");
+    assert_eq!(entry["location"]["path"], "member/src/lib.rs");
+    assert_eq!(
+        entry["fingerprint"],
+        gitlab_fingerprint("member/src/lib.rs", 1, "ExcessiveParameterList")
+    );
+}
+
+#[test]
+fn gitlab_paths_outside_the_repository_root_stay_absolute() {
+    let (_repo, root) = tmp();
+    let (_other, outside) = tmp();
+    let file = write_file(&outside, "lib.rs", &fn_with_n_params("entry_point", 11));
+    let file = file.to_str().unwrap();
+    let entry = first_gitlab_entry_from(&root, file);
+    assert_eq!(entry["location"]["path"], file);
+}
+
 #[test]
 fn gitlab_format_empty_findings_is_empty_array() {
     let (_td, root) = tmp();

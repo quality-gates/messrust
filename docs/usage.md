@@ -32,6 +32,11 @@ to an XML file.
 | `checkstyle` | An existing Checkstyle-compatible CI step will ingest the file. |
 | `sarif` | You are uploading to code scanning or another SARIF consumer. |
 
+The `gitlab` format writes each path relative to the repository root, and uses
+that path in the fingerprint. The root is the nearest directory that holds
+`.git`, from the working directory up. Without `.git`, the root is the working
+directory. A file outside the root keeps its absolute path.
+
 Structured formats carry stable path, line, rule, priority, message, context,
 and suppression fields. Findings sort by file and source line.
 `--reportfile <path>` writes the report to a file and leaves stdout empty.
