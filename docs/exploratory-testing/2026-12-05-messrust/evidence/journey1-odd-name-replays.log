@@ -1,0 +1,17 @@
+Output of 15 fresh create-then-run replays. Columns: files in src, report lines that name the odd file.
+Each directory had three source files and no binary.rs. The driver was not kept.
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 
+3 2 

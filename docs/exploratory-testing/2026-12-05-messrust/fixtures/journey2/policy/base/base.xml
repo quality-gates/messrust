@@ -1,0 +1,4 @@
+<ruleset name="base">
+  <rule ref="codesize/ExcessiveParameterList"><properties><property name="minimum" value="5"/></properties></rule>
+  <rule ref="naming/ShortVariable"/>
+</ruleset>

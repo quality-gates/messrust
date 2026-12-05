@@ -1,0 +1,12 @@
+== replay 1, files: ./src/lib.rs
+$ messrust src sarif rust --ignore-tests --reportfile reports/messrust.sarif
+error: reports/messrust.sarif: No such file or directory (os error 2)
+[exit=1]
+with reports/ present [exit=0]
+messrust.sarif
+== replay 2, files: ./src/lib.rs
+$ messrust src sarif rust --ignore-tests --reportfile reports/messrust.sarif
+error: reports/messrust.sarif: No such file or directory (os error 2)
+[exit=1]
+with reports/ present [exit=0]
+messrust.sarif

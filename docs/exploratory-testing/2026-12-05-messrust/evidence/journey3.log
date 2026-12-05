@@ -1,0 +1,29 @@
+$ messrust a.rs text rust,opinionated
+/et/j3/a.rs:3   LackOfCohesionOfMethods  The Cache has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+/et/j3/a.rs:31  ShortVariable            Avoid variables with short names like x. Configured minimum length is 3.
+/et/j3/a.rs:54  ShortVariable            Avoid variables with short names like id. Configured minimum length is 3.
+/et/j3/a.rs:71  ShortVariable            Avoid variables with short names like v. Configured minimum length is 3.
+/et/j3/a.rs:72  ElseExpression           The method chain uses an else expression. Else clauses are basically not necessary and you can simplify the code by not using them.
+[exit=2]
+$ messrust a.rs text rust --strict
+/et/j3/a.rs:3  LackOfCohesionOfMethods  The Cache has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust b.rs text rust --ignore-tests
+/et/j3/b.rs:19  DevelopmentCodeFragment  The function only_for_tests() calls the typical debug function println() which is mostly only used during development.
+/et/j3/b.rs:24  DevelopmentCodeFragment  The function a_test() calls the typical debug function println() which is mostly only used during development.
+/et/j3/b.rs:30  UnusedPrivateMethod      Avoid unused private methods such as 'x'.
+/et/j3/b.rs:34  UnusedPrivateMethod      Avoid unused private methods such as 'y'.
+/et/j3/b.rs:35  ShortMethodName          Avoid using short method names like Holder::z(). The configured minimum method name length is 3.
+/et/j3/b.rs:37  DevelopmentCodeFragment  The method Holder::z() calls the typical debug function println() which is mostly only used during development.
+/et/j3/b.rs:42  UnusedPrivateField       Avoid unused private fields such as 'a_very_unused_field'.
+[exit=2]
+$ messrust c.rs text design
+/et/j3/c.rs:2   GlobalVariable         Avoid using static mutable state: SLOTS.
+/et/j3/c.rs:3   GlobalVariable         Avoid using static mutable state: CONF.
+/et/j3/c.rs:16  EmptyCatchBlock        Avoid using empty catch blocks in quiet.
+/et/j3/c.rs:21  EmptyCatchBlock        Avoid using empty catch blocks in quiet2.
+/et/j3/c.rs:23  EmptyCatchBlock        Avoid using empty catch blocks in quiet2.
+/et/j3/c.rs:27  ExitExpression         The function quit() contains an exit expression.
+/et/j3/c.rs:32  CountInLoopExpression  Avoid using len in while loops.
+/et/j3/c.rs:35  CountInLoopExpression  Avoid using capacity in for loops.
+[exit=2]

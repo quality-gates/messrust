@@ -1,0 +1,3 @@
+<ruleset name="prio">
+  <rule ref="naming/ShortVariable"><priority>9</priority></rule>
+</ruleset>

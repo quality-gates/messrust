@@ -1,0 +1,140 @@
+== round 1 runnerA: cd proj; messrust src gitlab rust --reportfile gl.json
+[exit=2]
+[
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'first'.",
+        "fingerprint": "2f65742f676c2f72756e6e6572412f70726f6a2f7372632f6c69622e72733a313a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/gl/runnerA/proj/src/lib.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'second'.",
+        "fingerprint": "2f65742f676c2f72756e6e6572412f70726f6a2f7372632f6c69622e72733a313a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/gl/runnerA/proj/src/lib.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    }
+]
+findings 2 unique fingerprints 1
+/et/gl/runnerA/proj/src/lib.rs Avoid unused local variables such as 'first'. /et/gl/runnerA/proj/src/lib.rs:1:UnusedLocalVariable
+/et/gl/runnerA/proj/src/lib.rs Avoid unused local variables such as 'second'. /et/gl/runnerA/proj/src/lib.rs:1:UnusedLocalVariable
+== round 1 runnerB: cd proj; messrust src gitlab rust --reportfile gl.json
+[exit=2]
+[
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'first'.",
+        "fingerprint": "2f65742f676c2f72756e6e6572422f70726f6a2f7372632f6c69622e72733a313a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/gl/runnerB/proj/src/lib.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'second'.",
+        "fingerprint": "2f65742f676c2f72756e6e6572422f70726f6a2f7372632f6c69622e72733a313a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/gl/runnerB/proj/src/lib.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    }
+]
+findings 2 unique fingerprints 1
+/et/gl/runnerB/proj/src/lib.rs Avoid unused local variables such as 'first'. /et/gl/runnerB/proj/src/lib.rs:1:UnusedLocalVariable
+/et/gl/runnerB/proj/src/lib.rs Avoid unused local variables such as 'second'. /et/gl/runnerB/proj/src/lib.rs:1:UnusedLocalVariable
+== round 2 runnerA: cd proj; messrust src gitlab rust --reportfile gl.json
+[exit=2]
+[
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'first'.",
+        "fingerprint": "2f65742f676c2f72756e6e6572412f70726f6a2f7372632f6c69622e72733a313a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/gl/runnerA/proj/src/lib.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'second'.",
+        "fingerprint": "2f65742f676c2f72756e6e6572412f70726f6a2f7372632f6c69622e72733a313a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/gl/runnerA/proj/src/lib.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    }
+]
+findings 2 unique fingerprints 1
+/et/gl/runnerA/proj/src/lib.rs Avoid unused local variables such as 'first'. /et/gl/runnerA/proj/src/lib.rs:1:UnusedLocalVariable
+/et/gl/runnerA/proj/src/lib.rs Avoid unused local variables such as 'second'. /et/gl/runnerA/proj/src/lib.rs:1:UnusedLocalVariable
+== round 2 runnerB: cd proj; messrust src gitlab rust --reportfile gl.json
+[exit=2]
+[
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'first'.",
+        "fingerprint": "2f65742f676c2f72756e6e6572422f70726f6a2f7372632f6c69622e72733a313a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/gl/runnerB/proj/src/lib.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    },
+    {
+        "type": "issue",
+        "check_name": "UnusedLocalVariable",
+        "description": "Avoid unused local variables such as 'second'.",
+        "fingerprint": "2f65742f676c2f72756e6e6572422f70726f6a2f7372632f6c69622e72733a313a556e757365644c6f63616c5661726961626c65",
+        "severity": "major",
+        "suppressed": false,
+        "location": {
+            "path": "/et/gl/runnerB/proj/src/lib.rs",
+            "lines": {
+                "begin": 1
+            }
+        }
+    }
+]
+findings 2 unique fingerprints 1
+/et/gl/runnerB/proj/src/lib.rs Avoid unused local variables such as 'first'. /et/gl/runnerB/proj/src/lib.rs:1:UnusedLocalVariable
+/et/gl/runnerB/proj/src/lib.rs Avoid unused local variables such as 'second'. /et/gl/runnerB/proj/src/lib.rs:1:UnusedLocalVariable

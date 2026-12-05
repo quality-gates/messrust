@@ -1,0 +1,54 @@
+== replay 1
+$ messrust cfg.rs text unusedcode --ignore-tests
+/et/min/cfg.rs:5   UnusedPrivateMethod  Avoid unused private methods such as 'in_test_impl'.
+/et/min/cfg.rs:10  UnusedPrivateMethod  Avoid unused private methods such as 'test_method'.
+[exit=2]
+$ messrust cfg_prod.rs text unusedcode --ignore-tests
+[exit=0]
+$ messrust cfg_field.rs text unusedcode --ignore-tests
+/et/min/cfg_field.rs:9   UnusedPrivateMethod    Avoid unused private methods such as 'with_param'.
+/et/min/cfg_field.rs:9   UnusedFormalParameter  Avoid unused parameters such as 'ignored_param'.
+/et/min/cfg_field.rs:10  UnusedLocalVariable    Avoid unused local variables such as 'ignored_local'.
+[exit=2]
+$ messrust cfg.rs text rust --ignore-tests
+/et/min/cfg.rs:5   UnusedPrivateMethod  Avoid unused private methods such as 'in_test_impl'.
+/et/min/cfg.rs:10  UnusedPrivateMethod  Avoid unused private methods such as 'test_method'.
+[exit=2]
+$ messrust lcom.rs text design
+/et/min/lcom.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_named.rs text design
+/et/min/lcom_named.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_match.rs text design
+/et/min/lcom_match.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_control.rs text design
+[exit=0]
+== replay 2
+$ messrust cfg.rs text unusedcode --ignore-tests
+/et/min/cfg.rs:5   UnusedPrivateMethod  Avoid unused private methods such as 'in_test_impl'.
+/et/min/cfg.rs:10  UnusedPrivateMethod  Avoid unused private methods such as 'test_method'.
+[exit=2]
+$ messrust cfg_prod.rs text unusedcode --ignore-tests
+[exit=0]
+$ messrust cfg_field.rs text unusedcode --ignore-tests
+/et/min/cfg_field.rs:9   UnusedPrivateMethod    Avoid unused private methods such as 'with_param'.
+/et/min/cfg_field.rs:9   UnusedFormalParameter  Avoid unused parameters such as 'ignored_param'.
+/et/min/cfg_field.rs:10  UnusedLocalVariable    Avoid unused local variables such as 'ignored_local'.
+[exit=2]
+$ messrust cfg.rs text rust --ignore-tests
+/et/min/cfg.rs:5   UnusedPrivateMethod  Avoid unused private methods such as 'in_test_impl'.
+/et/min/cfg.rs:10  UnusedPrivateMethod  Avoid unused private methods such as 'test_method'.
+[exit=2]
+$ messrust lcom.rs text design
+/et/min/lcom.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_named.rs text design
+/et/min/lcom_named.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_match.rs text design
+/et/min/lcom_match.rs:1  LackOfCohesionOfMethods  The Pair has a Lack of Cohesion Of Methods (LCOM4) value of 2. Consider to split this class into 2 smaller classes.
+[exit=2]
+$ messrust lcom_control.rs text design
+[exit=0]

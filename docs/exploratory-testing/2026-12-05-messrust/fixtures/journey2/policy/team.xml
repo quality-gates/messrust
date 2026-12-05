@@ -1,0 +1,4 @@
+<ruleset name="team">
+  <rule ref="base/base.xml"/>
+  <rule ref="unusedcode/UnusedLocalVariable"><priority>1</priority></rule>
+</ruleset>
